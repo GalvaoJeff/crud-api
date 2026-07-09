@@ -1,0 +1,3 @@
+cd crud-api
+docker compose up --build
+# API em http://localhost:8000
