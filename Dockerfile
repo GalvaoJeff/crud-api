@@ -1,5 +1,11 @@
-FROM nginx:alpine
+FROM php:8.3-cli
 
-COPY . /usr/share/nginx/html
+WORKDIR /app
+
+COPY src/ src/
+COPY data/ data/
+
 
 EXPOSE 80
+
+CMD ["php", "-S", "0.0.0.0:80", "-t", "src/public", "src/public/index.php"]
