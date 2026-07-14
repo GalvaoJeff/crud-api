@@ -15,6 +15,7 @@ function respond(array $result): void
 
 function handleGet(string $dataFile): void
 {
+    
     try {
         echo json_encode(getAllUsers($dataFile));
     } catch (\Throwable $e) {
