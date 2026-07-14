@@ -2,7 +2,13 @@
 
 function loadData(string $dataFile): array
 {
-    return json_decode(file_get_contents($dataFile), true);
+    $data = json_decode(file_get_contents($dataFile), true);
+
+    if ($data === null) {
+        $data = ['users => [] , nextId = 1'];
+    }
+
+    return $data;
 }
 
 function saveData(string $dataFile, array $data): void
@@ -14,7 +20,7 @@ function insertUser(string $dataFile, array $user): array
 {
     $data = loadData($dataFile);
 
-    $id = $data['nextId'] ?? 1;
+    $id = $data['nextId'];
     $data['nextId'] = $id + 1;
 
     $user['id'] = $id;

@@ -20,7 +20,7 @@ function handleGet(string $dataFile): void
         echo json_encode(getAllUsers($dataFile));
     } catch (\Throwable $e) {
         http_response_code(500);
-        echo json_encode(['error' => 'Internal server error']);
+        echo json_encode(['error' => 'Internal server error' . $e->getMessages()]);
     }
 }
 
